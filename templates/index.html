@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Feedback Form</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="s+tylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">  
+    <div class="header-inner">      
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div>    
+          <h1 class="site-title">EduFeedback</h1>
+          <p class="site-sub">Student Voice Portal</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <i class="fa-regular fa-star"></i> Academic Year 2024–25
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Form Card -->
+    <section class="card form-card">
+      <div class="card-header">
+        <span class="section-label">Submit Your Feedback</span>
+        <h2 class="card-title">Tell Us What You Think</h2>
+        <p class="card-desc">Your responses help us improve teaching quality and campus experience.</p>
+      </div>
+
+      <form id="feedbackForm" novalidate>
+
+        <!-- Personal Info -->
+        <fieldset class="fieldset">
+          <legend class="legend">Personal Information</legend>
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="name"><i class="fa-regular fa-user"></i> Full Name <span class="req">*</span></label>
+              <input type="text" id="name" placeholder="e.g. Aarav Sharma" required/>
+              <span class="err-msg" id="nameErr"></span>
+            </div>
+            <div class="form-group">
+              <label for="email"><i class="fa-regular fa-envelope"></i> Email Address <span class="req">*</span></label>
+              <input type="email" id="email" placeholder="student@college.edu" required/>
+              <span class="err-msg" id="emailErr"></span>
+            </div>
+          </div>
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="rollno"><i class="fa-regular fa-id-card"></i> Roll Number</label>
+              <input type="text" id="rollno" placeholder="e.g. CS2024001"/>
+            </div>
+            <div class="form-group">
+              <label for="course"><i class="fa-solid fa-book-open"></i> Course / Branch <span class="req">*</span></label>
+              <select id="course" required>
+                <option value="">— Select your course —</option>
+                <option>B.Tech – Computer Science</option>
+                <option>B.Tech – Electronics</option>
+                <option>B.Tech – Mechanical</option>
+                <option>B.Tech – Civil</option>
+                <option>BCA</option>
+                <option>MCA</option>
+                <option>MBA</option>
+                <option>B.Sc – Physics/Chemistry/Math</option>
+                <option>Other</option>
+              </select>
+              <span class="err-msg" id="courseErr"></span>
+            </div>
+          </div>
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="semester"><i class="fa-solid fa-layer-group"></i> Semester / Year</label>
+              <select id="semester">
+                <option value="">— Select —</option>
+                <option>1st Semester</option>
+                <option>2nd Semester</option>
+                <option>3rd Semester</option>
+                <option>4th Semester</option>
+                <option>5th Semester</option>
+                <option>6th Semester</option>
+                <option>7th Semester</option>
+                <option>8th Semester</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subject"><i class="fa-solid fa-chalkboard-teacher"></i> Subject / Faculty Name</label>
+              <input type="text" id="subject" placeholder="e.g. Data Structures – Prof. Mehta"/>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Ratings -->
+        <fieldset class="fieldset">
+          <legend class="legend">Academic Experience Ratings</legend>
+          <p class="hint">Rate the following on a scale of 1 (Poor) to 5 (Excellent)</p>
+
+          <div class="rating-grid">
+            <div class="rating-row">
+              <span class="rating-label"><i class="fa-solid fa-chalkboard"></i> Teaching Quality</span>
+              <div class="stars" data-name="teaching">
+                <i class="fa-star fa-regular" data-val="1"></i>
+                <i class="fa-star fa-regular" data-val="2"></i>
+                <i class="fa-star fa-regular" data-val="3"></i>
+                <i class="fa-star fa-regular" data-val="4"></i>
+                <i class="fa-star fa-regular" data-val="5"></i>
+              </div>
+              <span class="rating-text" id="teaching-text">Not rated</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label"><i class="fa-solid fa-flask"></i> Lab / Practical Sessions</span>
+              <div class="stars" data-name="lab">
+                <i class="fa-star fa-regular" data-val="1"></i>
+                <i class="fa-star fa-regular" data-val="2"></i>
+                <i class="fa-star fa-regular" data-val="3"></i>
+                <i class="fa-star fa-regular" data-val="4"></i>
+                <i class="fa-star fa-regular" data-val="5"></i>
+              </div>
+              <span class="rating-text" id="lab-text">Not rated</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label"><i class="fa-solid fa-building-columns"></i> Campus Infrastructure</span>
+              <div class="stars" data-name="campus">
+                <i class="fa-star fa-regular" data-val="1"></i>
+                <i class="fa-star fa-regular" data-val="2"></i>
+                <i class="fa-star fa-regular" data-val="3"></i>
+                <i class="fa-star fa-regular" data-val="4"></i>
+                <i class="fa-star fa-regular" data-val="5"></i>
+              </div>
+              <span class="rating-text" id="campus-text">Not rated</span>
+            </div>
+            <div class="rating-row">
+              <span class="rating-label"><i class="fa-solid fa-handshake"></i> Faculty Support</span>
+              <div class="stars" data-name="support">
+                <i class="fa-star fa-regular" data-val="1"></i>
+                <i class="fa-star fa-regular" data-val="2"></i>
+                <i class="fa-star fa-regular" data-val="3"></i>
+                <i class="fa-star fa-regular" data-val="4"></i>
+                <i class="fa-star fa-regular" data-val="5"></i>
+              </div>
+              <span class="rating-text" id="support-text">Not rated</span>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Basic Questions -->
+        <fieldset class="fieldset">
+          <legend class="legend">Quick Questions</legend>
+
+          <div class="form-group">
+            <label><i class="fa-regular fa-thumbs-up"></i> Do you feel the syllabus is up to date with industry standards? <span class="req">*</span></label>
+            <div class="radio-group" id="syllabusGrp">
+              <label class="radio-pill"><input type="radio" name="syllabus" value="Yes"/> Yes, definitely</label>
+              <label class="radio-pill"><input type="radio" name="syllabus" value="Somewhat"/> Somewhat</label>
+              <label class="radio-pill"><input type="radio" name="syllabus" value="No"/> Needs update</label>
+            </div>
+            <span class="err-msg" id="syllabusErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa-solid fa-wifi"></i> How is the internet/digital resource availability?</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="internet" value="Excellent"/> Excellent</label>
+              <label class="radio-pill"><input type="radio" name="internet" value="Good"/> Good</label>
+              <label class="radio-pill"><input type="radio" name="internet" value="Average"/> Average</label>
+              <label class="radio-pill"><input type="radio" name="internet" value="Poor"/> Poor</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label><i class="fa-solid fa-brain"></i> What helps you learn best? (Select all that apply)</label>
+            <div class="checkbox-group">
+              <label class="check-pill"><input type="checkbox" name="learning" value="Lectures"/> Lectures</label>
+              <label class="check-pill"><input type="checkbox" name="learning" value="Practical Labs"/> Practical Labs</label>
+              <label class="check-pill"><input type="checkbox" name="learning" value="Group Discussions"/> Group Discussions</label>
+              <label class="check-pill"><input type="checkbox" name="learning" value="Self Study"/> Self Study</label>
+              <label class="check-pill"><input type="checkbox" name="learning" value="Online Resources"/> Online Resources</label>
+              <label class="check-pill"><input type="checkbox" name="learning" value="Projects"/> Projects</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="improve"><i class="fa-solid fa-lightbulb"></i> What should the institution improve most?</label>
+            <select id="improve">
+              <option value="">— Select an area —</option>
+              <option>Better Faculty Training</option>
+              <option>Modern Lab Equipment</option>
+              <option>More Industry Exposure</option>
+              <option>Better Canteen / Facilities</option>
+              <option>Improved Wifi & Tech</option>
+              <option>Extracurricular Activities</option>
+              <option>Mental Health Support</option>
+              <option>Placement Cell Services</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <!-- Feedback Text -->
+        <fieldset class="fieldset">
+          <legend class="legend">Detailed Feedback</legend>
+
+          <div class="form-group">
+            <label for="feedback"><i class="fa-regular fa-comment-dots"></i> Your Feedback / Suggestions <span class="req">*</span></label>
+            <textarea id="feedback" rows="5" maxlength="800" placeholder="Share your thoughts, experiences, or suggestions in detail..." required></textarea>
+            <div class="char-counter"><span id="charCount">0</span>/800</div>
+            <span class="err-msg" id="feedbackErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="positive"><i class="fa-solid fa-star"></i> What did you like the most?</label>
+            <input type="text" id="positive" placeholder="e.g. Supportive faculty, well-equipped labs..."/>
+          </div>
+
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="anonymous"/> &nbsp;Submit anonymously (your name won't be displayed publicly)
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="clearBtn">
+            <i class="fa-solid fa-rotate-left"></i> Clear Form
+          </button>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+          </button>
+        </div>
+
+        <!-- Success Toast -->
+        <div class="toast" id="toast">
+          <i class="fa-solid fa-circle-check"></i> Feedback submitted successfully!
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Feedback Entries -->
+    <section class="card entries-card">
+      <div class="card-header">
+        <span class="section-label">Submitted Feedback</span>
+        <h2 class="card-title">All Responses</h2>
+        <p class="card-desc">Feedback entries stored locally on this device.</p>
+      </div>
+      <div class="entries-toolbar">
+        <div class="entry-count-box">
+          <i class="fa-solid fa-database"></i>
+          <span id="entryCount">0</span> entries stored
+        </div>
+        <button class="btn-danger" id="clearAllBtn">
+          <i class="fa-solid fa-trash"></i> Clear All
+        </button>
+      </div>
+      <div id="entriesList" class="entries-list">
+        <div class="empty-state" id="emptyState">
+          <i class="fa-regular fa-folder-open"></i>
+          <p>No feedback submitted yet.<br/>Be the first to share your thoughts!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><i class="fa-solid fa-lock"></i> Data is stored only on your device via LocalStorage. &nbsp;|&nbsp; EduFeedback Portal &copy; 2024</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
